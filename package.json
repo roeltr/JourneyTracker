@@ -1,12 +1,12 @@
 {
   "name": "journeytracker",
   "widgetName": "JourneyTracker",
-  "version": "1.0.0",
-  "description": "My widget description",
-  "copyright": "© Mendix Technology BV 2022. All rights reserved.",
+  "version": "2.0.0",
+  "description": "Progress bar showing a current and previous score against a maximum, with optional markers.",
+  "copyright": "© 2023-2026 Roel Traa. All rights reserved.",
   "author": "Roel & Oleksii",
   "engines": {
-    "node": ">=16"
+    "node": ">=22.18.0"
   },
   "license": "Apache-2.0",
   "config": {
@@ -14,7 +14,7 @@
     "mendixHost": "http://localhost:8080",
     "developmentPort": 3000
   },
-  "packagePath": "mendix",
+  "packagePath": "roeltr",
   "scripts": {
     "start": "pluggable-widgets-tools start:server",
     "dev": "pluggable-widgets-tools start:web",
@@ -22,21 +22,17 @@
     "lint": "pluggable-widgets-tools lint",
     "lint:fix": "pluggable-widgets-tools lint:fix",
     "prerelease": "npm run lint",
-    "release": "pluggable-widgets-tools release:web"
+    "release": "pluggable-widgets-tools release:web",
+    "test": "pluggable-widgets-tools test:unit:web"
   },
   "devDependencies": {
-    "@mendix/pluggable-widgets-tools": "^10.0.0",
-    "@types/big.js": "^6.0.2"
+    "@mendix/pluggable-widgets-tools": "^11.16.1",
+    "@types/big.js": "^6.2.2"
   },
   "dependencies": {
-    "classnames": "^2.2.6"
-  },
-  "resolutions": {
-    "react": "18.2.0",
-    "react-native": "0.70.7"
+    "classnames": "^2.5.1"
   },
   "overrides": {
-    "react": "18.2.0",
-    "react-native": "0.70.7"
+    "css-what": "^8.1.0"
   }
 }

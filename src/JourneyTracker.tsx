@@ -1,46 +1,31 @@
-import { createElement, FunctionComponent } from "react";
+import { ReactElement } from "react";
+import { EditableValue } from "mendix";
+import { Big } from "big.js";
 import { JourneyTrackerContainerProps } from "../typings/JourneyTrackerProps";
-import { JourneyTrack as JourneyTrackComponent, JourneyTrackProps } from "./components/JourneyTrack";
+import { JourneyTrack } from "./components/JourneyTrack";
+import { convertMarker, Marker } from "./components/MarkerUtils";
 import "./ui/JourneyTracker.scss";
 
-export const JourneyTracker: FunctionComponent<JourneyTrackerContainerProps> = props => {
-    function getCurrentValues(): JourneyTrackProps {
-        return {
-            maxValue: props.maxScore,
-            previousValue: Number(props.previousScore?.value),
-            currentValue: Number(props.currentScore.value),
-            currentOnTop: Boolean(props.currentOnTop),
-            startIcon: props.startIcon?.value,
-            endIcon: props.endIcon?.value,
-            iconsAlongSide: Boolean(props.iconsAlongSide),
-            className: props.class,
-            markerList: props.markerList
-        };
-    }
+// Undefined while loading or when the attribute is empty
+function toNumber(attribute?: EditableValue<Big>): number | undefined {
+    return attribute?.value?.toNumber();
+}
 
-    const {
-        maxValue,
-        previousValue,
-        currentValue,
-        currentOnTop,
-        startIcon,
-        endIcon,
-        iconsAlongSide,
-        className,
-        markerList
-    } = getCurrentValues();
+export function JourneyTracker(props: JourneyTrackerContainerProps): ReactElement {
+    const markers = props.markerList.map(convertMarker).filter((marker): marker is Marker => marker !== undefined);
 
     return (
-        <JourneyTrackComponent
-            maxValue={maxValue}
-            previousValue={previousValue}
-            currentValue={currentValue}
-            currentOnTop={currentOnTop}
-            startIcon={startIcon}
-            endIcon={endIcon}
-            iconsAlongSide={iconsAlongSide}
-            className={className}
-            markerList={markerList}
+        <JourneyTrack
+            maxValue={props.maxScore}
+            previousValue={toNumber(props.previousScore)}
+            currentValue={toNumber(props.currentScore)}
+            currentOnTop={props.currentOnTop}
+            startIcon={props.startIcon?.value}
+            endIcon={props.endIcon?.value}
+            iconsAlongSide={props.iconsAlongSide}
+            markers={markers}
+            className={props.class}
+            style={props.style}
         />
     );
-};
+}

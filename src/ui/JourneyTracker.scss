@@ -1,130 +1,110 @@
-$light-color: #adebee;
-$dark-color: #18c6cd;
+// Override these custom properties in your theme to restyle the widget
+.journey-tracker {
+    --journey-tracker-bar-color: #e1e1e1;
+    --journey-tracker-light-color: #adebee;
+    --journey-tracker-dark-color: #18c6cd;
+    --journey-tracker-line-color: #000000;
+    --journey-tracker-bar-height: 12px;
 
-#journeytracker {
     display: flex;
     flex-direction: row;
     align-items: center;
-    height: 83px;
+    min-height: 83px;
     position: relative;
 
-    &.on-top {
+    &--icons-on-top {
         flex-wrap: wrap;
         justify-content: space-between;
         align-content: center;
         padding-bottom: 28px;
+
+        .journey-tracker__content {
+            order: 2;
+        }
     }
 
-    .start-icon,
-    .end-icon {
+    &__icon {
         font-size: 20px;
         margin: 4px;
 
-        &.alongside, &.on-top {
-            flex-direction: row;
-            align-items: center;
-        }
-
-        &.on-top {
-            flex-wrap: wrap;
-            justify-content: space-between;
+        &.glyphicon {
+            top: 0;
         }
     }
 
-    .glyphicon {
-        top: 0;
-    }
-
-    #content-container {
+    &__content {
         position: relative;
         width: 100%;
-        height: max-content;
+    }
 
-        &.on-top {
-            order: 2;
-            flex-wrap: wrap;
-            justify-content: space-between;
-        }
+    &__bar {
+        position: relative;
+        height: var(--journey-tracker-bar-height);
+        overflow: hidden;
+        background-color: var(--journey-tracker-bar-color);
+    }
 
-        #bar-container {
-            position: relative;
-            height: 12px;
-            overflow: auto;
-            background-color: #e1e1e1;
+    &__progress {
+        position: absolute;
+        height: 100%;
+        background-color: var(--journey-tracker-light-color);
+        z-index: 1;
 
-            .journey-progress-bar {
-                height: 12px;
-                position: absolute;
-            }
-        }
-
-        .lighter-progress-color {
-            background-color: $light-color;
-            z-index: 1;
-        }
-
-        .darker-progress-color {
-            background-color: $dark-color;
+        &--dark {
+            background-color: var(--journey-tracker-dark-color);
             z-index: 0;
-
-            &.on-top {
-                z-index: 2;
-            }
         }
 
-        div[class^="marker-container"] {
-            position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transform: translateX(-50%);
-            font-size: 12px;
+        &--front {
+            z-index: 2;
+        }
+    }
+
+    &__marker {
+        position: absolute;
+        top: 0;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translateX(-50%);
+        font-size: 12px;
+
+        // Spacer covering the bar, drawn as a line when enabled
+        &::before {
+            content: "";
+            width: 1px;
+            height: var(--journey-tracker-bar-height);
+        }
+
+        &--above {
+            flex-direction: column-reverse;
+            top: unset;
+            bottom: 0;
+        }
+
+        &--line::before {
+            background-color: var(--journey-tracker-line-color);
+        }
+
+        &--line.journey-tracker__marker--reached::before {
+            background-color: var(--journey-tracker-dark-color);
+        }
+
+        &--reached .journey-tracker__marker-icon {
+            color: var(--journey-tracker-dark-color);
+        }
+    }
+
+    &__marker-icon {
+        font-size: 18px;
+
+        &.glyphicon {
             top: 0;
-            z-index: 3;
-
-            &.above {
-                flex-direction: column-reverse;
-                top: unset;
-                bottom: 0;
-            }
-
-            &::before {
-                content: "";
-                width: 1px;
-                height: 12px;
-            }
-
-            &.show-line::before {
-                content: "";
-                width: 1px;
-                height: 12px;
-                background-color: black;
-                left: 50%;
-                transform: translateX(-50%);
-            }
-
-            .marker {
-                width: fit-content;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                font-size: 18px;
-                .marker-name {
-                    white-space: nowrap;
-                }
-            }
-            &.show-line.reached {
-                &::before {
-                    background-color: $dark-color;
-                }
-            }
-            &.reached {
-                .marker {
-                    &::before {
-                        color: $dark-color;
-                    }
-                }
-            }
         }
+    }
+
+    &__marker-name {
+        white-space: nowrap;
     }
 }
