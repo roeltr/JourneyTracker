@@ -2,6 +2,8 @@
 
 A Mendix pluggable widget that shows a progress bar for a current score against a maximum, optionally compared with a previous score and annotated with markers.
 
+![Journey Tracker examples](docs/screenshot.png)
+
 ## Features
 
 -   Current score bar, with an optional previous score bar for comparison. The higher score is drawn darker.

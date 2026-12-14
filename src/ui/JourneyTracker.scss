@@ -104,6 +104,14 @@
         }
     }
 
+    // Size image icons like font icons
+    img.journey-tracker__icon,
+    img.journey-tracker__marker-icon {
+        width: 1em;
+        height: 1em;
+        object-fit: contain;
+    }
+
     &__marker-name {
         white-space: nowrap;
     }
