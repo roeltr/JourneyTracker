@@ -3,13 +3,14 @@
  * WARNING: All changes made to this file will be overwritten
  * @author Mendix Widgets Framework Team
  */
-import { CSSProperties } from "react";
 import { DynamicValue, EditableValue, WebIcon } from "mendix";
 import { Big } from "big.js";
+import { CSSProperties } from "react";
 
 export type HighLightEnum = "never" | "whenReached" | "always";
 
 export interface MarkerListType {
+    showWhenZero: boolean;
     markerName?: DynamicValue<string>;
     showMarkerName: boolean;
     highLight: HighLightEnum;
@@ -20,10 +21,15 @@ export interface MarkerListType {
 }
 
 export interface MarkerListPreviewType {
+    showWhenZero: boolean;
     markerName: string;
     showMarkerName: boolean;
     highLight: HighLightEnum;
-    markerIcon: { type: "glyph"; iconClass: string; } | { type: "image"; imageUrl: string; iconUrl: string; } | { type: "icon"; iconClass: string; } | undefined;
+    markerIcon:
+        | { type: "glyph"; iconClass: string }
+        | { type: "image"; imageUrl: string; iconUrl: string }
+        | { type: "icon"; iconClass: string }
+        | undefined;
     addMarkerLine: boolean;
     markerAbove: boolean;
     markerValue: string;
@@ -53,12 +59,22 @@ export interface JourneyTrackerPreviewProps {
     style: string;
     styleObject?: CSSProperties;
     readOnly: boolean;
+    renderMode: "design" | "xray" | "structure";
+    translate: (text: string) => string;
     maxScore: number | null;
     currentScore: string;
     previousScore: string;
     currentOnTop: boolean;
-    startIcon: { type: "glyph"; iconClass: string; } | { type: "image"; imageUrl: string; iconUrl: string; } | { type: "icon"; iconClass: string; } | undefined;
-    endIcon: { type: "glyph"; iconClass: string; } | { type: "image"; imageUrl: string; iconUrl: string; } | { type: "icon"; iconClass: string; } | undefined;
+    startIcon:
+        | { type: "glyph"; iconClass: string }
+        | { type: "image"; imageUrl: string; iconUrl: string }
+        | { type: "icon"; iconClass: string }
+        | undefined;
+    endIcon:
+        | { type: "glyph"; iconClass: string }
+        | { type: "image"; imageUrl: string; iconUrl: string }
+        | { type: "icon"; iconClass: string }
+        | undefined;
     iconsAlongSide: boolean;
     markerList: MarkerListPreviewType[];
 }
